@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.21.12](https://github.com/TimSchoenle/mp-stats-legacy-viewer/compare/v0.21.11...v0.21.12) (2026-12-01)
+
+
+### Dependencies
+
+* **deps:** lock file maintenance ([#724](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/724)) ([62c45e9](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/62c45e9ab3696d751e37a8ea9978db36d86b72a0))
+* **deps:** update rust crate anyhow to v1.0.105 ([#716](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/716)) ([2a6cb52](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/2a6cb52cc9a8ab14094bf27a498df15188d2ddcb))
+* **deps:** update rust crate lzma-rust2 to 0.26.0 ([#721](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/721)) ([488b19a](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/488b19a4b5716bafae46f04f4fbf8689c2783fcf))
+* **deps:** update rust crate terrace-config to v0.18.3 ([#714](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/714)) ([293a711](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/293a711b624b32855b24406d253299a8096d3019))
+* **deps:** update rust crate terrace-config to v0.19.0 ([#722](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/722)) ([fc54734](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/fc547343f100fb9b48c0a3cac243b79c4c496155))
+* **deps:** update rust to v1.100.1 ([#718](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/718)) ([92c1040](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/92c10400120c8d01645c012c75659520c73be82e))
+* **deps:** update rust:1.100-slim docker digest to 24516ae ([#719](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/719)) ([ac9e602](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/ac9e602a5824415da079405e286a88eb47a3fd04))
+* **deps:** update rust:1.100-slim docker digest to 3b199fd ([#712](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/712)) ([d3c8fc1](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/d3c8fc1d763b92aff612154bb27dfbd7f55ff04d))
+
 ## [0.21.11](https://github.com/TimSchoenle/mp-stats-legacy-viewer/compare/v0.21.10...v0.21.11) (2026-11-23)
 
 
