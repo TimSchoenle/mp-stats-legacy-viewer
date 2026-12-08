@@ -231,7 +231,7 @@ RUN dx build --release --web
 
 # Only architecture-independent files (accounts, certificates, timezone data)
 # are taken from this stage, so it can stay on the build platform.
-FROM --platform=$BUILDPLATFORM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS env
+FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS env
 ARG USER_ID
 
 # mailcap is used for content type (MIME type) detection
