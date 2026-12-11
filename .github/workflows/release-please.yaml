@@ -69,7 +69,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions:
-      contents: read # Required to checkout the code
+      contents: write # Required to checkout the code and publish the config contract on the GitHub release
       id-token: write # Required for OIDC authentication with Cosign
     steps:
       - name: Harden Runner
@@ -81,14 +81,6 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-
-      # Pinned to the version `TimSchoenle/helm-charts` verifies with, so a
-      # signature this job mints and the check that reads it are never one
-      # client release apart. The pin lives in that repository's `justfile`.
-      - name: Install Cosign
-        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-        with:
-          cosign-release: v3.1.6
 
       # No QEMU setup on purpose: the Dockerfile cross-compiles every artifact
       # from the runner's native architecture. Should a target-architecture
@@ -134,19 +126,6 @@ jobs:
             vendor=Tim Schönle
             VERSION=${{ needs.release-please.outputs.tag_name }}
 
-      - name: Sign the images with GitHub OIDC Token
-        env:
-          TAGS: ${{ steps.meta.outputs.tags }}
-          DIGEST: ${{ steps.build.outputs.digest }}
-        run: |
-          images=()
-          for tag in ${TAGS}; do
-            images+=("${tag}@${DIGEST}")
-          done
-          # `--recursive` also signs the per-architecture images referenced by
-          # the multi-arch manifest list, not just the list itself.
-          cosign sign --yes --recursive "${images[@]}"
-
       # ── the configuration contract ──────────────────────────────────────────
       # Everything below publishes the document that lets `TimSchoenle/helm-charts`
       # check a rendered `config.toml` against what this image actually loads. The
@@ -170,103 +149,26 @@ jobs:
             vendor=Tim Schönle
             VERSION=${{ needs.release-please.outputs.tag_name }}
 
-      # Pinned to what the consuming repository pins, so the two halves of the
-      # protocol are exercised by the same client: `TimSchoenle/helm-charts`
-      # carries `oras_version` in its `justfile` and installs it exactly this way.
-      - name: Install oras
-        env:
-          ORAS_VERSION: '1.3.3'
-        run: |
-          set -euo pipefail
-          curl -fsSL "https://github.com/oras-project/oras/releases/download/v${ORAS_VERSION}/oras_${ORAS_VERSION}_linux_amd64.tar.gz" \
-            | sudo tar -xz -C /usr/local/bin oras
-          oras version
-
-      # For `terrace-contract image attach` below. It shells out to the `oras`
-      # installed above, hence `oras: 'false'`. The action also installs its own
-      # cosign, at the same release the step further up pins.
-      - name: Install terrace-contract
-        uses: TimSchoenle/actions/actions/terrace/setup@007ae8a761c2009c3489bad6ea20baf7df2c3906 # tag=actions-terrace-setup-v4.0.9
+      # Verifies every platform of the pushed index against the exported document, labels and
+      # in-image copy alike, and only then attaches it to the digest as an OCI referrer, signs
+      # the index (`recursive`, so every per-architecture image under it too) and the referrer,
+      # and publishes the document with its checksum on the GitHub release. Re-running is safe:
+      # the build is reproducible, and an existing referrer or asset holding these bytes is
+      # reused, one holding other bytes fails.
+      #
+      # Signed from `release-please.yaml` on `refs/heads/main`, which is the workflow identity
+      # the chart repository's `contract_signer` regexp admits. Moving this step to another
+      # workflow or another ref breaks the vendoring step over there with a signature error
+      # nobody would connect to it.
+      - name: Release the config contract
+        uses: TimSchoenle/actions/actions/terrace/release-contract@4b317a52f9db0db863efd057354526598a0b59a0 # tag=actions-terrace-release-contract-v1.1.0
         with:
           # renovate: datasource=github-releases depName=TimSchoenle/terrace-config extractVersion=^terrace-contract-v(?<version>.+)$
           version: '0.15.0'
-          oras: 'false'
-
-      # The checkpoint the whole scheme rests on, and the reason the `LABEL` block
-      # in the Dockerfile is allowed to be hand-written. It reads the pushed index
-      # the way the chart repository will: every platform manifest under it, each
-      # one's own config blob, `.config.Labels`. Labels live per manifest, so a
-      # differing base or a per-platform build argument can leave one architecture
-      # carrying them and another not - and only reading both can see that.
-      #
-      # The floating tag is briefly unverified here. That is acceptable because
-      # charts pin digests and nothing is attached or signed until this passes.
-      - name: Verify every platform carries the contract labels
-        env:
-          IMAGE: docker.io/${{ env.DOCKER_REPO }}
-          DIGEST: ${{ steps.build.outputs.digest }}
-        run: |
-          set -euo pipefail
-          # `.manifests` is absent when the pushed digest is a single manifest
-          # rather than an index; `unknown/unknown` are the provenance and SBOM
-          # attestations, which are not images and carry none of this.
-          platforms="$(bash .github/scripts/retry-registry-read.sh \
-            oras manifest fetch "${IMAGE}@${DIGEST}" \
-            | jq -r '(.manifests // [])[] | select((.platform.os // "unknown") != "unknown")
-                     | "\(.digest) \(.platform.os)/\(.platform.architecture)"')"
-          if [ -z "${platforms}" ]; then
-            platforms="${DIGEST} the-pushed-manifest"
-          fi
-
-          status=0
-          while read -r manifest platform; do
-            [ -n "${manifest}" ] || continue
-            bash .github/scripts/retry-registry-read.sh \
-              oras manifest fetch-config "${IMAGE}@${manifest}" \
-              | jq -c '.config.Labels' > "${RUNNER_TEMP}/labels.json"
-            bash .github/scripts/check-image-labels.sh \
-              "${RUNNER_TEMP}/labels.json" contract-out/out/contract.labels \
-              "${IMAGE}@${DIGEST} (${platform})" || status=1
-          done <<< "${platforms}"
-          exit "${status}"
-
-      # Attached to the digest, never to a tag: a tag can be moved, and the
-      # referrer subject is what ties the document to the exact build a chart
-      # pins. Verbatim bytes - the ones the generator wrote, with nothing added
-      # afterwards - because the attachment *is* the tie and there is no digest
-      # field to fill in.
-      #
-      # Idempotent. `terrace-contract image attach` looks first: a referrer of this
-      # type with byte-identical content is reused and its digest printed, with
-      # nothing attached; a referrer with different content fails the step, since
-      # one digest must never carry two contracts; otherwise it attaches and prints
-      # the new referrer's digest. A re-run - the build is reproducible, so it
-      # pushes the same digest - therefore never leaves a second referrer of the
-      # same artifact type, which the chart repository refuses rather than picks
-      # between.
-      #
-      # Signed from `release-please.yaml` on `refs/heads/main`, which is the
-      # workflow identity the chart repository's `contract_signer` regexp admits.
-      # Moving this step to another workflow or another ref breaks the vendoring
-      # step over there with a signature error nobody would connect to it.
-      #
-      # It signs exactly the digest the attach printed, so there is no
-      # `oras discover` poll: Docker Hub's referrers index is eventually
-      # consistent, and reading it back right after attaching could return an
-      # empty index or only an older referrer, signing the wrong one.
-      - name: Attach and sign the contract
-        env:
-          IMAGE: docker.io/${{ env.DOCKER_REPO }}
-          DIGEST: ${{ steps.build.outputs.digest }}
-        run: |
-          set -euo pipefail
-          referrer="$(terrace-contract image attach contract-out/out/contract.json \
-            --image "${IMAGE}@${DIGEST}")"
-          if ! [[ "${referrer}" =~ ^sha256:[0-9a-f]{64}$ ]]; then
-            echo "::error::terrace-contract image attach printed '${referrer}', not a referrer digest" >&2
-            exit 1
-          fi
-          cosign sign --yes "${IMAGE}@${referrer}"
+          contract: contract-out/out/contract.json
+          images: docker.io/${{ env.DOCKER_REPO }}@${{ steps.build.outputs.digest }}
+          recursive: 'true'
+          release_tag: ${{ needs.release-please.outputs.tag_name }}
 
   helm-release:
     name: Helm Release
