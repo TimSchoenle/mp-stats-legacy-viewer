@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.21.13](https://github.com/TimSchoenle/mp-stats-legacy-viewer/compare/v0.21.12...v0.21.13) (2026-12-12)
+
+
+### Dependencies
+
+* **deps:** update alpine docker tag to v3.25 ([#737](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/737)) ([b0d6f6c](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/b0d6f6c81a3eca2242629a0558736cad2fad7ec5))
+* **deps:** update fontsource monorepo to v5.3.1 ([#743](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/743)) ([dd07160](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/dd07160020ffcdc5143ac1cc05cdc7a9498e3c59))
+* **deps:** update rust crate rustls to v0.23.47 ([#731](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/731)) ([d2257c5](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/d2257c51aeea1ba73dfa38af820bc0a90ef9a19e))
+* **deps:** update rust crate serde to v1.0.230 ([#746](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/746)) ([c9ec8f7](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/c9ec8f71fc303ef648e75a36372102afe65253a2))
+* **deps:** update rust crate serde_json to v1.0.157 [security] ([#736](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/736)) ([1f42d2c](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/1f42d2ce71e64456133191d5361f359b285d5254))
+
 ## [0.21.12](https://github.com/TimSchoenle/mp-stats-legacy-viewer/compare/v0.21.11...v0.21.12) (2026-12-01)
 
 
