@@ -102,7 +102,7 @@ axum = "0.8.8"
 tokio = { version = "1.49.0", features = ["full"] }
 tower = "0.5.3"
 tower-http = { version = "0.7.0", features = ["fs", "trace"] }
-walkdir = "2.5.0"
+walkdir = "3.0.0"
 rayon = "1.11.0"
 web-sys = { version = "0.3.87", features = ["HtmlElement", "HtmlInputElement", "HtmlSelectElement", "Window", "Document", "console"] }
 lzma-rust2 = "0.26.0"
