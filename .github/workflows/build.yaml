@@ -89,7 +89,7 @@ jobs:
         run: cargo update --workspace --locked
 
       - name: Run Check
-        uses: TimSchoenle/actions/actions/rust/cargo-check@49acdef9979f343817ec2a85ddd25e5f34befc8b # tag=actions-rust-cargo-check-v2.0.0
+        uses: TimSchoenle/actions/actions/rust/cargo-check@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-cargo-check-v2.0.1
 
   # The `LABEL` region in the Dockerfile, against the contract it claims to point at.
   #
@@ -154,7 +154,7 @@ jobs:
           egress-policy: audit
 
       - name: Run Test
-        uses: TimSchoenle/actions/actions/rust/test@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-rust-test-v2.0.11
+        uses: TimSchoenle/actions/actions/rust/test@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-test-v2.0.12
 
   # Kept apart from `test`, so a Codecov outage fails this job alone. The upload authenticates
   # with this job's OIDC token, so the job needs no environment and no secret.
@@ -189,7 +189,7 @@ jobs:
       # The arguments `test` runs with, which are the rust/test action's defaults. No crate embeds
       # the built frontend, so the tests need no Node step first.
       - name: Run Coverage
-        uses: TimSchoenle/actions/actions/rust/coverage-codecov@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-rust-coverage-codecov-v2.1.11
+        uses: TimSchoenle/actions/actions/rust/coverage-codecov@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-coverage-codecov-v2.1.12
         with:
           test_arguments: '--all-features --workspace'
           flags: rust
@@ -213,7 +213,7 @@ jobs:
       # and none of the members. `-D warnings` is what makes a finding fail the required check
       # rather than only annotate the diff. Keep in step with `just lint`.
       - name: Run Clippy
-        uses: TimSchoenle/actions/actions/rust/clippy@ded012bb09f11e42381c9b1b7c3ff0dbc09156bf # tag=actions-rust-clippy-v2.0.1
+        uses: TimSchoenle/actions/actions/rust/clippy@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-rust-clippy-v2.0.2
         with:
           clippy_arguments: '--workspace --all-features --all-targets -- -D warnings'
 
@@ -530,7 +530,7 @@ jobs:
       # than a second one posted beside it. The 150 MiB warning and the `CRITICAL,HIGH` filter are
       # the action's defaults.
       - name: Check image size and vulnerabilities
-        uses: TimSchoenle/actions/actions/docker/image-check@375e94a1206892a72abb6caa2c7cc6109cc2be28 # tag=actions-docker-image-check-v1.1.25
+        uses: TimSchoenle/actions/actions/docker/image-check@dae42664f547544b445d1a5cefea468bff76a7b2 # tag=actions-docker-image-check-v1.1.26
         with:
           image: image:test
 
