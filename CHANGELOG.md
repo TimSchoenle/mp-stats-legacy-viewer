@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.21.14](https://github.com/TimSchoenle/mp-stats-legacy-viewer/compare/v0.21.13...v0.21.14) (2026-12-19)
+
+
+### Dependencies
+
+* **deps:** update dependency @fontsource/inter to v5.3.2 ([#754](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/754)) ([2f194fc](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/2f194fc92521139af44f8e7d3ac7fbd8a95866fb))
+* **deps:** update rust crate lzma-rust2 to v0.26.1 ([#752](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/752)) ([6ed2a7e](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/6ed2a7e533c935b952a76a40e6456b42a3404c36))
+* **deps:** update rust crate tar to v0.4.47 ([#758](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/758)) ([dc62013](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/dc6201393d9492448bd29e66bcbfe2426891df78))
+* **deps:** update rust crate tokio to v1.54.2 ([#753](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/753)) ([320774b](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/320774bde98c03a5c6e9676503244f89883cf555))
+* **deps:** update rust crate walkdir to v3 ([#747](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/747)) ([4126bc9](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/4126bc916a113d13620da3a87d042b151b0ad2cd))
+* **deps:** update rust:1.100-slim docker digest to 996ea1f ([#725](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/725)) ([aa34ae1](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/aa34ae177def90c6e399cc9ddf654bbedf52abea))
+* **deps:** update tokio-tracing monorepo ([71b6656](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/71b6656685f45f8b9cc53aa4d5e392f19ea268a0))
+* **deps:** update tokio-tracing monorepo ([#759](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/759)) ([71b6656](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/71b6656685f45f8b9cc53aa4d5e392f19ea268a0))
+
 ## [0.21.13](https://github.com/TimSchoenle/mp-stats-legacy-viewer/compare/v0.21.12...v0.21.13) (2026-12-13)
 
 
