@@ -8,7 +8,7 @@
     ".": {
       "exclude-paths": [".github"],
       "package-name": "mp-stats-workspace",
-      "draft": false,
+      "draft": true,
       "prerelease": false,
       "changelog-path": "CHANGELOG.md"
     }
