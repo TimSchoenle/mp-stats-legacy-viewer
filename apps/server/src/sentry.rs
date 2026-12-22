@@ -112,6 +112,14 @@ mod enabled {
         //
         // The result is ignored deliberately: `Err` means a provider is already installed, which
         // is a second `init` in one process, and the first one's choice is the one in force.
+        //
+        // `allow` rather than `expect`: the deprecation only exists from rustls 0.23.48 on, and the
+        // manifest admits older ones.
+        #[allow(
+            deprecated,
+            reason = "deprecated for lacking post-quantum key exchange, with aws-lc-rs as the only \
+                      alternative rustls ships; the workspace manifest says why that is declined"
+        )]
         let _ = rustls::crypto::ring::default_provider().install_default();
 
         let environment = config.environment.clone().unwrap_or_else(|| {
