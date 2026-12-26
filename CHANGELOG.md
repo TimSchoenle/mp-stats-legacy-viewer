@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.21.15](https://github.com/TimSchoenle/mp-stats-legacy-viewer/compare/v0.21.14...v0.21.15) (2026-12-26)
+
+
+### Dependencies
+
+* **deps:** lock file maintenance ([#751](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/751)) ([66715f5](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/66715f577bb72a8612298275304c34c063154796))
+* **deps:** update rust crate lzma-rust2 to 0.27.0 ([#770](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/770)) ([cdf8e71](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/cdf8e71d713ff8c53a48a4e2a5744a1536b7e2e3))
+* **deps:** update rust crate rustls to v0.23.49 ([#735](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/735)) ([78349a8](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/78349a850f21fb224e448630dbc06b198f8eb429))
+* **deps:** update rust crate terrace-config to v0.20.2 ([#773](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/773)) ([de953e5](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/de953e51e165a064dc69b611026bfea1b4eedc5c))
+
 ## [0.21.14](https://github.com/TimSchoenle/mp-stats-legacy-viewer/compare/v0.21.13...v0.21.14) (2026-12-19)
 
 
