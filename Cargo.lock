@@ -2407,7 +2407,7 @@ dependencies = [
 
 [[package]]
 name = "mp-stats-platform"
-version = "0.21.14"
+version = "0.21.15"
 
 [[package]]
 name = "mp-stats-server"
