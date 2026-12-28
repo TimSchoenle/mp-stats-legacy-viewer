@@ -2342,7 +2342,7 @@ dependencies = [
 
 [[package]]
 name = "mp-stats-common"
-version = "0.21.14"
+version = "0.21.15"
 dependencies = [
  "lzma-rust2",
  "postcard",
@@ -2353,7 +2353,7 @@ dependencies = [
 
 [[package]]
 name = "mp-stats-config"
-version = "0.21.14"
+version = "0.21.15"
 dependencies = [
  "secrecy",
  "serde",
@@ -2362,7 +2362,7 @@ dependencies = [
 
 [[package]]
 name = "mp-stats-converter"
-version = "0.21.14"
+version = "0.21.15"
 dependencies = [
  "anyhow",
  "binary-layout",
@@ -2379,7 +2379,7 @@ dependencies = [
 
 [[package]]
 name = "mp-stats-core"
-version = "0.21.14"
+version = "0.21.15"
 dependencies = [
  "mp-stats-common",
  "serde",
@@ -2389,7 +2389,7 @@ dependencies = [
 
 [[package]]
 name = "mp-stats-frontend"
-version = "0.21.14"
+version = "0.21.15"
 dependencies = [
  "dioxus",
  "futures",
@@ -2411,7 +2411,7 @@ version = "0.21.15"
 
 [[package]]
 name = "mp-stats-server"
-version = "0.21.14"
+version = "0.21.15"
 dependencies = [
  "anyhow",
  "axum",
