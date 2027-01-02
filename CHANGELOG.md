@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.21.16](https://github.com/TimSchoenle/mp-stats-legacy-viewer/compare/v0.21.15...v0.21.16) (2027-01-02)
+
+
+### Dependencies
+
+* **deps:** update fontsource monorepo to v6 ([#777](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/777)) ([6d07569](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/6d07569273c13f82e9f711fa64d3d720f18bd5c9))
+* **deps:** update rust crate terrace-config to v0.20.3 ([#786](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/786)) ([a866c84](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/a866c841da9577fca96a52bc6744c1b50bf0a287))
+* **deps:** update rust crate thiserror to v2.0.25 ([#782](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/782)) ([f840ca2](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/f840ca2218230fe38edd0f28947d83861fbb7155))
+* **deps:** update rust crate thiserror to v2.0.26 ([#783](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/783)) ([37a2857](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/37a2857b16ce2b2964dfcecdc740fb44fd98218d))
+* **deps:** update rust crate thiserror to v2.0.27 ([#785](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/785)) ([696c9ca](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/696c9ca78643eb02353bba466bc738ee887400b4))
+* **deps:** update rust crate tokio to v1.55.1 ([#781](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/781)) ([d599b48](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/d599b48b24806d941c21b702a57d42d16b66200f))
+* **deps:** update rust docker tag to v1.101 ([#779](https://github.com/TimSchoenle/mp-stats-legacy-viewer/issues/779)) ([b8fba27](https://github.com/TimSchoenle/mp-stats-legacy-viewer/commit/b8fba274f7c2df06b34fefcc64f42c1d3c33bd72))
+
 ## [0.21.15](https://github.com/TimSchoenle/mp-stats-legacy-viewer/compare/v0.21.14...v0.21.15) (2026-12-28)
 
 
